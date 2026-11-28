@@ -201,7 +201,7 @@ catch (const std::exception& e)
     const auto cabIconOffSVG = pGraphics->LoadSVG(IR_ICON_OFF_FN);
     const auto slimIconSVG = pGraphics->LoadSVG(SLIMMABLE_ICON_FN);
 
-    const auto backgroundBitmap = pGraphics->LoadBitmap(BACKGROUND_FN);
+    const auto backgroundBitmap = pGraphics->LoadBitmap(BACKGROUND3X_FN);
     const auto fileBackgroundBitmap = pGraphics->LoadBitmap(FILEBACKGROUND_FN);
     const auto inputLevelBackgroundBitmap = pGraphics->LoadBitmap(INPUTLEVELBACKGROUND_FN);
     const auto linesBitmap = pGraphics->LoadBitmap(LINES_FN);
@@ -225,27 +225,27 @@ catch (const std::exception& e)
                              .GetVShifted(titleHeight + knobsExtraSpaceBelowTitle);
     const auto inputKnobArea =
   knobsArea.GetGridCell(0, kInputLevel, 1, numKnobs)
-    .GetPadded(-(singleKnobPad + 22)).GetVShifted(70);
+    .GetPadded(-(singleKnobPad + 22)).GetVShifted(75);
 
 const auto noiseGateArea =
   knobsArea.GetGridCell(0, kNoiseGateThreshold, 1, numKnobs)
-    .GetPadded(-(singleKnobPad + 22)).GetHShifted(-10).GetVShifted(70);
+    .GetPadded(-(singleKnobPad + 22)).GetHShifted(-10).GetVShifted(75);
 
 const auto bassKnobArea =
   knobsArea.GetGridCell(0, kToneBass, 1, numKnobs)
-    .GetPadded(-(singleKnobPad + 22)).GetHShifted(-20).GetVShifted(70);
+    .GetPadded(-(singleKnobPad + 22)).GetHShifted(-20).GetVShifted(75);
 
 const auto midKnobArea =
   knobsArea.GetGridCell(0, kToneMid, 1, numKnobs)
-    .GetPadded(-(singleKnobPad + 22)).GetHShifted(20).GetVShifted(70);
+    .GetPadded(-(singleKnobPad + 22)).GetHShifted(20).GetVShifted(75);
 
 const auto trebleKnobArea =
   knobsArea.GetGridCell(0, kToneTreble, 1, numKnobs)
-    .GetPadded(-(singleKnobPad + 22)).GetHShifted(10).GetVShifted(70);
+    .GetPadded(-(singleKnobPad + 22)).GetHShifted(10).GetVShifted(75);
 
 const auto outputKnobArea =
   knobsArea.GetGridCell(0, kOutputLevel, 1, numKnobs)
-    .GetPadded(-(singleKnobPad + 22)).GetVShifted(70);
+    .GetPadded(-(singleKnobPad + 22)).GetVShifted(75);
 
    
 
