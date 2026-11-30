@@ -12,6 +12,8 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#elif defined(__APPLE__)
+#include <dlfcn.h>
 #endif
 #include "Colors.h"
 #include "../NeuralAmpModelerCore/NAM/activations.h"
@@ -85,13 +87,14 @@ const double kDefaultInputCalibrationLevel = 12.0;
 
 
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__APPLE__)
 namespace
 {
   int utsModuleAnchor = 0;
 
-  std::filesystem::path GetUTSResources()
+    std::filesystem::path GetUTSResources()
   {
+#ifdef _WIN32
     HMODULE module = nullptr;
 
     if (!GetModuleHandleExW(
@@ -109,9 +112,25 @@ namespace
     if (n == 0 || n >= 32768)
       throw std::runtime_error("UTS plugin path not found");
 
-    return std::filesystem::path(path)
+        return std::filesystem::path(path)
       .parent_path()
       .parent_path() / L"Resources";
+#else
+    Dl_info info{};
+
+    if (dladdr(static_cast<const void*>(&utsModuleAnchor), &info) == 0
+        || !info.dli_fname)
+      throw std::runtime_error("UTS plugin module not found");
+
+    const auto binary = std::filesystem::canonical(info.dli_fname);
+    const auto contents = binary.parent_path().parent_path();
+
+    if (binary.parent_path().filename() != "MacOS"
+        || contents.filename() != "Contents")
+      throw std::runtime_error("UTS plugin bundle layout not recognized");
+
+    return contents / "Resources";
+#endif
   }
 }
 #endif
@@ -136,8 +155,8 @@ NeuralAmpModeler::NeuralAmpModeler(const InstanceInfo& info)
   GetParam(kSlim)->InitDouble("Slim", 0.0, 0.0, 1.0, 0.01);
 
   mNoiseGateTrigger.AddListener(&mNoiseGateGain);
-  mNoiseGateTrigger.AddListener(&mNoiseGateGainRight);
-#ifdef _WIN32
+    mNoiseGateTrigger.AddListener(&mNoiseGateGainRight);
+#if defined(_WIN32) || defined(__APPLE__)
 try
 {
   const auto resources = GetUTSResources();
