@@ -210,6 +210,17 @@ copy_third_party_notices "$APP"
 copy_third_party_notices "$AU"
 copy_third_party_notices "$VST3"
 
+echo "Copying UTS default NAM and IR"
+
+mkdir -p "$VST3/Contents/Resources" || exit 1
+
+cp "resources/UTSRYTHMAMP.nam" "$VST3/Contents/Resources/" || exit 1
+cp "resources/UTSRYTHMIR.wav" "$VST3/Contents/Resources/" || exit 1
+
+if [ $CODESIGN == 0 ]; then
+  codesign --force --deep --sign - "$VST3" || exit 1
+fi
+
 if [ $CODESIGN == 1 ]; then
   #---------------------------------------------------------------------------------------------------------
   # code sign AAX binary with wraptool
