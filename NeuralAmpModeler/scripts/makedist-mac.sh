@@ -173,9 +173,9 @@ if [ -d $AU ]; then
   ./$SCRIPTS/SetFileIcon -image resources/$PLUGIN_NAME.icns -file $AU
 fi
 
-if [ -d $VST3 ]; then
-  ./$SCRIPTS/SetFileIcon -image resources/$PLUGIN_NAME.icns -file $VST3
-fi
+#if [ -d $VST3 ]; then
+  #./$SCRIPTS/SetFileIcon -image resources/$PLUGIN_NAME.icns -file $VST3
+#fi
 
 if [ -d "${AAX}" ]; then
   ./$SCRIPTS/SetFileIcon -image resources/$PLUGIN_NAME.icns -file "${AAX}"
