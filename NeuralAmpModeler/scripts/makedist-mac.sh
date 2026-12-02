@@ -218,6 +218,7 @@ cp "resources/UTSRYTHMAMP.nam" "$VST3/Contents/Resources/" || exit 1
 cp "resources/UTSRYTHMIR.wav" "$VST3/Contents/Resources/" || exit 1
 
 if [ $CODESIGN == 0 ]; then
+  xattr -cr "$VST3" || exit 1
   codesign --force --deep --sign - "$VST3" || exit 1
 fi
 
