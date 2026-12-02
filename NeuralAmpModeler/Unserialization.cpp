@@ -56,7 +56,6 @@ void NeuralAmpModeler::_UnserializeApplyConfig(nlohmann::json& config)
 
   const WDL_String modelPath(static_cast<std::string>(config["NAMPath"]).c_str());
   const WDL_String cabPath(static_cast<std::string>(config["IRPath"]).c_str());
- #ifndef __APPLE__
   std::unique_ptr<ResamplingNAM> supersededModel;
   Cabinet supersededCab;
 
@@ -80,7 +79,6 @@ void NeuralAmpModeler::_UnserializeApplyConfig(nlohmann::json& config)
     mNAMPath = modelPath;
     mCabPath = cabPath;
   }
-#endif
 
   if (modelPath.GetLength())
 {
