@@ -86,15 +86,15 @@ VST3=`echo | grep VST3_PATH $XCCONFIG`
 VST3="$HOME${VST3//\VST3_PATH = \$(HOME)}/$BINARY_NAME.vst3"
 
 AU=`echo | grep AU_PATH $XCCONFIG`
-AU=$HOME${AU//\AU_PATH = \$(HOME)}/$PLUGIN_NAME.component
+AU="$HOME${AU//\AU_PATH = \$(HOME)}/$BINARY_NAME.component"
 
 APP=`echo | grep APP_PATH $XCCONFIG`
-APP=$HOME${APP//\APP_PATH = \$(HOME)}/$PLUGIN_NAME.app
+APP="$HOME${APP//\APP_PATH = \$(HOME)}/$BINARY_NAME.app"
 
 # Dev build folder
 AAX=`echo | grep AAX_PATH $XCCONFIG`
-AAX=${AAX//\AAX_PATH = }/$PLUGIN_NAME.aaxplugin
-AAX_FINAL="/Library/Application Support/Avid/Audio/Plug-Ins/$PLUGIN_NAME.aaxplugin"
+AAX=${AAX//\AAX_PATH = }/$BINARY_NAME.aaxplugin
+AAX_FINAL="/Library/Application Support/Avid/Audio/Plug-Ins/$BINARY_NAME.aaxplugin"
 
 PKG="build-mac/installer/$PLUGIN_NAME Installer.pkg"
 PKG_US="build-mac/installer/$PLUGIN_NAME Installer.unsigned.pkg"
@@ -188,11 +188,11 @@ echo "stripping binaries"
 echo ""
 
 if [ -d $APP ]; then
-  strip -x $APP/Contents/MacOS/$PLUGIN_NAME
+  strip -x "$APP/Contents/MacOS/$BINARY_NAME"
 fi
 
 if [ -d $AU ]; then
-  strip -x $AU/Contents/MacOS/$PLUGIN_NAME
+  strip -x "$AU/Contents/MacOS/$BINARY_NAME"
 fi
 
 if [ -d $VST3 ]; then
@@ -200,7 +200,7 @@ if [ -d $VST3 ]; then
 fi
 
 if [ -d "${AAX}" ]; then
-  strip -x "${AAX}/Contents/MacOS/$PLUGIN_NAME"
+  strip -x "${AAX}/Contents/MacOS/$BINARY_NAME"
 fi
 
 echo "copying third-party notices"
@@ -320,11 +320,11 @@ else
   mkdir -p build-mac/zip
 
   if [ -d $APP ]; then
-    cp -R $APP build-mac/zip/$PLUGIN_NAME.app
+    cp -R "$APP" "build-mac/zip/$BINARY_NAME.app"
   fi
 
   if [ -d $AU ]; then
-    cp -R $AU build-mac/zip/$PLUGIN_NAME.component
+    cp -R "$AU" "build-mac/zip/$BINARY_NAME.component"
   fi
 
   if [ -d "$VST3" ]; then
@@ -332,7 +332,7 @@ else
 fi
 
   if [ -d "${AAX_FINAL}" ]; then
-    cp -R $AAX_FINAL build-mac/zip/$PLUGIN_NAME.aaxplugin
+    cp -R "$AAX_FINAL" "build-mac/zip/$BINARY_NAME.aaxplugin"
   fi
 
   echo "zipping binaries..."
