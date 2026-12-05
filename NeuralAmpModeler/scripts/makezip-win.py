@@ -42,8 +42,8 @@ def main():
     else:
         files = [
             projectpath
-            + "\\build-win\\NeuralAmpModeler.vst3\\Contents\\x86_64-win\\NeuralAmpModeler.vst3",
-            projectpath + "\\build-win\\NeuralAmpModeler_x64.exe",
+            + "\\build-win\\UNVEIL-3000-RHYTHM.vst3\\Contents\\x86_64-win\\UNVEIL-3000-RHYTHM.vst3",
+            projectpath + "\\build-win\\UNVEIL-3000-RHYTHM_x64.exe",
         ]
 
     zipname = get_archive_name(projectpath, "win", "demo" if demo == 1 else "full")
