@@ -58,7 +58,7 @@ BINARY_NAME="UNVEIL-3000-RHYTHM"
 NOTARIZE_BUNDLE_ID=${NOTARIZE_BUNDLE_ID:-${INSTALLER_PKG_ID_PREFIX}.${PLUGIN_NAME}}
 NOTARIZE_BUNDLE_ID_DEMO=${NOTARIZE_BUNDLE_ID_DEMO:-${INSTALLER_PKG_ID_PREFIX}.${PLUGIN_NAME}.DEMO}
 
-ARCHIVE_NAME=$PLUGIN_NAME-v$FULL_VERSION-mac
+ARCHIVE_NAME=$BINARY_NAME-v$FULL_VERSION-mac
 THIRD_PARTY_NOTICES="./installer/ThirdPartyNotices.txt"
 
 copy_third_party_notices()
@@ -83,7 +83,7 @@ fi
 # fi
 
 VST3=`echo | grep VST3_PATH $XCCONFIG`
-VST3=$HOME${VST3//\VST3_PATH = \$(HOME)}/$PLUGIN_NAME.vst3
+VST3="$HOME${VST3//\VST3_PATH = \$(HOME)}/$BINARY_NAME.vst3"
 
 AU=`echo | grep AU_PATH $XCCONFIG`
 AU=$HOME${AU//\AU_PATH = \$(HOME)}/$PLUGIN_NAME.component
@@ -196,7 +196,7 @@ if [ -d $AU ]; then
 fi
 
 if [ -d $VST3 ]; then
-  strip -x $VST3/Contents/MacOS/$PLUGIN_NAME
+  strip -x "$VST3/Contents/MacOS/$BINARY_NAME"
 fi
 
 if [ -d "${AAX}" ]; then
@@ -327,9 +327,9 @@ else
     cp -R $AU build-mac/zip/$PLUGIN_NAME.component
   fi
 
-  if [ -d $VST3 ]; then
-    cp -R $VST3 build-mac/zip/$PLUGIN_NAME.vst3
-  fi
+  if [ -d "$VST3" ]; then
+  cp -R "$VST3" "build-mac/zip/$BINARY_NAME.vst3"
+fi
 
   if [ -d "${AAX_FINAL}" ]; then
     cp -R $AAX_FINAL build-mac/zip/$PLUGIN_NAME.aaxplugin
