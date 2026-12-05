@@ -1,4 +1,4 @@
-#define PLUG_NAME "UNVEIL-3000 RYTHM"
+#define PLUG_NAME "UNVEIL-3000 RHYTHM"
 #define PLUG_MFR "Unveil The Sense"
 #define PLUG_VERSION_HEX 0x00000800
 #define PLUG_VERSION_STR "0.8.0"
