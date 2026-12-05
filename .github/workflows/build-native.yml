@@ -95,7 +95,7 @@ jobs:
       shell: pwsh
       run: |
         $project = Join-Path $env:GITHUB_WORKSPACE "NeuralAmpModeler"
-        $bundle = Join-Path $project "build-win/NeuralAmpModeler.vst3"
+        $bundle = Join-Path $project "build-win/UNVEIL-3000 RHYTHM.vst3"
         $source = Join-Path $project "resources"
         $destination = Join-Path $bundle "Contents/Resources"
         $out = Join-Path $project "build-win/out"
@@ -129,7 +129,7 @@ jobs:
       run: |
         $validator = Get-ChildItem (Join-Path $env:RUNNER_TEMP "vst3sdk/VST3_BUILD") -Filter validator.exe -Recurse | Select-Object -First 1
         if (-not $validator) { throw "Could not find validator.exe in the VST3 SDK build" }
-        $bundle = Join-Path $env:GITHUB_WORKSPACE "NeuralAmpModeler/build-win/NeuralAmpModeler.vst3"
+        $bundle = Join-Path $env:GITHUB_WORKSPACE "NeuralAmpModeler/build-win/UNVEIL-3000 RHYTHM.vst3"
         & $validator.FullName $bundle
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       shell: pwsh
@@ -138,7 +138,7 @@ jobs:
       run: |
         $sdk = Join-Path $env:RUNNER_TEMP "vst3sdk"
         if ($env:RUNNER_OS -eq 'Windows') {
-          $bundle = Join-Path $env:GITHUB_WORKSPACE "NeuralAmpModeler/build-win/NeuralAmpModeler.vst3"
+          $bundle = Join-Path $env:GITHUB_WORKSPACE "NeuralAmpModeler/build-win/UNVEIL-3000 RHYTHM.vst3"
         } else {
           $bundle = Join-Path $HOME "Library/Audio/Plug-Ins/VST3/NeuralAmpModeler.vst3"
         }
