@@ -77,7 +77,7 @@ jobs:
     - name: Validate VST3 bundle (macOS)
       if: matrix.os == 'macOS-latest'
       run: |
-        "$RUNNER_TEMP/vst3sdk/VST3_BUILD/bin/validator" "$HOME/Library/Audio/Plug-Ins/VST3/NeuralAmpModeler.vst3"
+        "$RUNNER_TEMP/vst3sdk/VST3_BUILD/bin/validator" "$HOME/Library/Audio/Plug-Ins/VST3/UNVEIL-3000 RHYTHM.vst3"
       shell: bash
 
     - name: Add msbuild to PATH (Windows)
@@ -140,7 +140,7 @@ jobs:
         if ($env:RUNNER_OS -eq 'Windows') {
           $bundle = Join-Path $env:GITHUB_WORKSPACE "NeuralAmpModeler/build-win/UNVEIL-3000 RHYTHM.vst3"
         } else {
-          $bundle = Join-Path $HOME "Library/Audio/Plug-Ins/VST3/NeuralAmpModeler.vst3"
+          $bundle = Join-Path $HOME "Library/Audio/Plug-Ins/VST3/UNVEIL-3000 RHYTHM.vst3"
         }
         cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Release "-DNAM_VST3_SDK_ROOT=$sdk" "-DNAM_VST3_TEST_PLUGIN=$bundle"
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
