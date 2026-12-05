@@ -211,7 +211,7 @@ copy_third_party_notices "$AU"
 copy_third_party_notices "$VST3"
 
 echo "Copying UTS default NAM and IR"
-
+[ -d "$VST3" ] || { echo "VST3 bundle not found: $VST3"; exit 1; }
 mkdir -p "$VST3/Contents/Resources" || exit 1
 
 cp "resources/UTSRYTHMAMP.nam" "$VST3/Contents/Resources/" || exit 1
